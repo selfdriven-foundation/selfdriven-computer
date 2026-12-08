@@ -21,6 +21,18 @@ permalink: /silicon-speed
 	<style>
 		/* ═══ Silicon Speed page ═══════════════════════════════════════════ */
 
+		/* Podcast listener at the top */
+		.sp-listen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:inset 3px 0 0 var(--orange);padding:24px 28px;margin:0 0 48px}
+		.sp-listen-head{min-width:0}
+		.sp-listen .eyebrow{color:var(--orange);margin:0 0 8px}
+		.sp-listen h2{font-size:clamp(1.35rem,2vw,1.75rem);letter-spacing:-.03em;margin:0 0 8px}
+		.sp-listen-sub{font-size:15px;color:var(--muted);margin:0;max-width:34em}
+		.sp-listen-play{min-width:0;display:grid;gap:12px}
+		.sp-listen audio{width:100%;height:44px;display:block}
+		.sp-listen-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+		.sp-listen-meta a.chip{text-decoration:none;transition:border-color .2s}
+		.sp-listen-meta a.chip:hover{border-color:var(--orange)}
+
 		/* Hero: three events on one logarithmic timescale */
 		.sp-tick{fill:none;stroke:#ffffff;stroke-width:1.5;opacity:.4}
 
@@ -93,8 +105,12 @@ permalink: /silicon-speed
 		@media(max-width:1100px){
 			.sp-compress{grid-template-columns:1fr}
 		}
+		@media(max-width:900px){
+			.sp-listen{grid-template-columns:1fr}
+		}
 		@media(max-width:760px){
 			.sp-calc{padding:22px}
+			.sp-listen{padding:20px;margin-bottom:36px}
 			.sp-table table{font-size:14px}
 			.sp-table th,.sp-table td{padding:12px 10px}
 			.sp-table thead th{white-space:normal}
@@ -120,6 +136,26 @@ permalink: /silicon-speed
 </header>
 
 	<main class="main-content" id="main">
+		<section class="sp-listen" id="listen" aria-labelledby="listen-title">
+			<div class="sp-listen-head">
+				<p class="eyebrow">Podcast · Listen</p>
+				<h2 id="listen-title">80 Human Years in 42 Silicon Minutes</h2>
+				<p class="sp-listen-sub">An audio companion to this page: the speed gap, the time compression maths and why reusable verified context matters more.</p>
+			</div>
+			<div class="sp-listen-play">
+				<audio controls preload="metadata" aria-label="Podcast: 80 Human Years in 42 Silicon Minutes, 20 minutes 26 seconds">
+					<source src="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/80_Human_Years_in_42-Silicon_Minutes.m4a" type="audio/mp4">
+					<a href="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/80_Human_Years_in_42-Silicon_Minutes.m4a">Download the episode (m4a)</a>
+				</audio>
+				<p class="sp-listen-meta">
+					<span class="chip">m4a · 15.0 MB</span>
+					<span class="chip">20:26</span>
+					<span class="chip">audio/mp4</span>
+					<a class="chip" href="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/80_Human_Years_in_42-Silicon_Minutes.m4a" aria-label="Open the episode file on GitHub">GitHub</a>
+				</p>
+			</div>
+		</section>
+
 		<section class="hero" id="top">
 			<div class="hero-copy">
 				<p class="crumb"><a href="/">Architecture</a> / Silicon Speed</p>
@@ -462,6 +498,27 @@ permalink: /silicon-speed
 	<p class="footer-line">selfdriven.computer — a layered model for trustworthy agent systems</p>
 </footer>
 
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "PodcastEpisode",
+	"name": "80 Human Years in 42 Silicon Minutes",
+	"description": "An audio companion to Silicon Speed on selfdriven.computer: the speed gap between neurons and silicon, the time compression maths, and why reusable verified context matters more than processor speed alone.",
+	"url": "https://selfdriven.computer/silicon-speed",
+	"inLanguage": "en-AU",
+	"timeRequired": "PT20M27S",
+	"partOfSeries": { "@type": "PodcastSeries", "name": "selfdriven.computer podcasts", "url": "https://selfdriven.computer/#podcasts" },
+	"publisher": { "@type": "Organization", "name": "selfdriven Foundation", "url": "https://selfdriven.foundation" },
+	"associatedMedia": {
+		"@type": "AudioObject",
+		"name": "80 Human Years in 42 Silicon Minutes",
+		"contentUrl": "https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/80_Human_Years_in_42-Silicon_Minutes.m4a",
+		"encodingFormat": "audio/mp4",
+		"duration": "PT20M27S",
+		"contentSize": "14961941 bytes"
+	}
+}
+</script>
 <script>
 (function () {
 	var YEAR = 365 * 86400;
