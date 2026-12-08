@@ -1,0 +1,551 @@
+---
+layout: null
+title: Silicon Speed — selfdriven Computer
+permalink: /silicon-speed
+---
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+	<meta charset="UTF-8" />
+	<title>Silicon Speed — selfdriven.computer</title>
+	<meta name="description" content="How much faster is silicon than a brain? Signal speeds, cycle times and memory side by side, three events on one logarithmic timescale, and a time compression calculator."/>
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<meta property="og:title" content="Silicon Speed — selfdriven.computer" />
+	<meta property="og:description" content="Silicon runs a million times faster than a neuron. What that does and does not mean, with a time compression calculator." />
+	<link rel="shortcut icon" href="/assets/img/selfdriven-logo-round-blackcurrant-flamingo.png">
+	<link rel="apple-touch-icon" href="/assets/img/selfdriven-logo-round-blackcurrant-flamingo.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/computer.css" />
+	<style>
+		/* ═══ Silicon Speed page ═══════════════════════════════════════════ */
+
+		/* Hero: three events on one logarithmic timescale */
+		.sp-tick{fill:none;stroke:#ffffff;stroke-width:1.5;opacity:.4}
+
+		/* Tiles: caption under the three timescales */
+		.sp-caption{font-size:14px;color:var(--muted);margin:26px 0 0;max-width:60em}
+		.sp-after-tiles{margin-top:44px}
+
+		/* Comparison tables */
+		.sp-table{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+		.sp-table table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+		.sp-table th,.sp-table td{padding:14px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+		.sp-table thead th{font:600 13px/1.3 var(--font-display);letter-spacing:.02em;background:var(--surface);white-space:nowrap}
+		.sp-table thead th.sp-silicon{color:var(--orange)}
+		.sp-table tbody th{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
+		.sp-table tbody tr:last-child th,.sp-table tbody tr:last-child td{border-bottom:0}
+		.sp-table td{color:var(--muted)}
+		.sp-table td.sp-silicon{color:var(--ink)}
+		.sp-table.sp-times td{font-family:var(--font-mono);font-size:14px;color:var(--ink);white-space:nowrap}
+
+		/* Time compression: table and its arithmetic beside the calculator */
+		.sp-reference{display:grid;gap:18px;min-width:0}
+		.sp-reference .formula{margin:0;white-space:normal}
+		.sp-reference .formula b{color:var(--orange);font-weight:600}
+		.sp-reference-note{font-size:14px;color:var(--muted);margin:0;max-width:44em}
+		.sp-compress{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;border-top:1px solid var(--line);padding-top:38px}
+		.sp-calc{background:var(--panel);color:#ffffff;border-radius:10px;padding:28px;display:grid;gap:22px;min-width:0}
+		.sp-calc .eyebrow{color:rgba(255,255,255,.72);margin:0}
+		.sp-field{display:grid;gap:8px;min-width:0}
+		.sp-field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:600}
+		.sp-field output{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--orange-on-dark)}
+		.sp-inputs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+		.sp-calc input[type="number"],.sp-calc select{width:100%;min-height:44px;font:500 16px var(--font-body);color:#ffffff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.24);border-radius:6px;padding:10px 12px}
+		.sp-calc select option{color:#24202a;background:#ffffff}
+		.sp-calc input[type="range"]{width:100%;height:28px;margin:0;accent-color:var(--orange-on-dark);cursor:pointer}
+		.sp-calc input:focus-visible,.sp-calc select:focus-visible{outline:3px solid var(--orange-on-dark);outline-offset:3px}
+		.sp-scale{display:grid;grid-template-columns:1fr 1fr 1fr;font:12px var(--font-mono);color:rgba(255,255,255,.6)}
+		.sp-scale span:nth-child(2){text-align:center}
+		.sp-scale span:nth-child(3){text-align:right}
+		.sp-result{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;display:grid;gap:8px}
+		.sp-result p{margin:0}
+		.sp-result-label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+		.sp-big{font-family:var(--font-display);font-size:clamp(2.2rem,3.8vw,3.4rem);font-weight:600;letter-spacing:-.045em;line-height:1.05;color:var(--orange-on-dark);overflow-wrap:anywhere}
+		.sp-why{font-family:var(--font-mono);font-size:13px;color:rgba(255,255,255,.72);overflow-wrap:anywhere}
+
+		/* Calculator: both times on one logarithmic axis, 1 ps to 10 billion seconds */
+		.sp-track{display:grid;gap:10px}
+		.sp-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:rgba(255,255,255,.72)}
+		.sp-key{display:inline-flex;align-items:center;gap:8px}
+		.sp-key::before{content:"";width:12px;height:12px;border-radius:50%}
+		.sp-key.human::before{border:2px solid #ffffff}
+		.sp-key.silicon::before{background:var(--orange-on-dark)}
+		.sp-axis{position:relative;height:20px;margin:0 8px}
+		.sp-axis::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.3)}
+		.sp-span{position:absolute;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:var(--orange-on-dark);opacity:.45;transition:left .25s,width .25s}
+		.sp-dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);transition:left .25s}
+		.sp-dot.human{border:2px solid #ffffff;background:var(--panel)}
+		.sp-dot.silicon{background:var(--orange-on-dark)}
+		.sp-ticks{position:relative;height:28px;margin:0 8px;font:11px var(--font-mono);color:rgba(255,255,255,.6)}
+		.sp-ticks span{position:absolute;top:0;transform:translateX(-50%);padding-top:10px;white-space:nowrap}
+		.sp-ticks span::before{content:"";position:absolute;left:50%;top:0;height:6px;border-left:1px solid rgba(255,255,255,.4)}
+		.sp-ticks span:first-child{transform:none}
+		.sp-ticks span:first-child::before{left:0}
+		.sp-note{font-size:13px;line-height:1.55;color:rgba(255,255,255,.6);margin:0}
+
+		/* Dark panel: linked terms and closing line */
+		.layers-head p a{color:#ffffff;text-decoration-color:var(--orange-on-dark)}
+		.layers-head p a:hover{color:var(--orange-on-dark)}
+		.sp-layers-foot{font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:-.02em;line-height:1.3;color:#ffffff;border-top:1px solid rgba(255,255,255,.2);padding-top:24px;margin:36px 0 0;max-width:38em}
+
+		@media(max-width:1100px){
+			.sp-compress{grid-template-columns:1fr}
+		}
+		@media(max-width:760px){
+			.sp-calc{padding:22px}
+			.sp-table table{font-size:14px}
+			.sp-table th,.sp-table td{padding:12px 10px}
+			.sp-table thead th{white-space:normal}
+			.sp-table.sp-times td{font-size:12px}
+			.sp-table.sp-times th,.sp-table.sp-times td{padding:10px 8px}
+			.sp-ticks span:first-child{font-size:0}
+			.sp-layers-foot{font-size:1.15rem}
+		}
+	</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+	<a class="logo" href="/"><img src="/assets/img/selfdriven-logo-computer-flamingo-transparent.png" alt="selfdriven.computer" width="214" height="40"></a>
+	<nav class="nav" aria-label="Main">
+		<a href="/paper/computer-based-reality">Paper</a>
+		<a href="/principles">Principles</a>
+		<a href="/">Architecture</a>
+		<a href="/open-silicon">Open Silicon</a>
+		<a href="/silicon-speed" aria-current="page">Speed</a>
+	</nav>
+</header>
+
+	<main class="main-content" id="main">
+		<section class="hero" id="top">
+			<div class="hero-copy">
+				<p class="crumb"><a href="/">Architecture</a> / Silicon Speed</p>
+				<h1 class="long">Silicon runs a <em>million</em> times faster than a neuron<span>.</span></h1>
+				<p class="intro">From a purely computational perspective, silicon-based computers can process certain types of information millions to trillions of times faster than an individual human. How much faster depends on what is measured.</p>
+				<a class="button" href="#compress">Run the calculator <span><svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
+				<a class="text-link" href="#compare">Or compare brain and silicon first</a>
+			</div>
+			<div class="hero-media">
+				<a class="hero-art" href="#timescales">
+					<span class="ward" aria-hidden="true">
+						<svg viewBox="0 0 600 470" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
+							<rect width="600" height="470" style="fill:var(--panel)"/>
+							<line class="grid-line" x1="0" y1="0" x2="0" y2="470"/><line class="grid-line" x1="30" y1="0" x2="30" y2="470"/><line class="grid-line" x1="60" y1="0" x2="60" y2="470"/><line class="grid-line" x1="90" y1="0" x2="90" y2="470"/><line class="grid-line" x1="120" y1="0" x2="120" y2="470"/><line class="grid-line" x1="150" y1="0" x2="150" y2="470"/><line class="grid-line" x1="180" y1="0" x2="180" y2="470"/><line class="grid-line" x1="210" y1="0" x2="210" y2="470"/><line class="grid-line" x1="240" y1="0" x2="240" y2="470"/><line class="grid-line" x1="270" y1="0" x2="270" y2="470"/><line class="grid-line" x1="300" y1="0" x2="300" y2="470"/><line class="grid-line" x1="330" y1="0" x2="330" y2="470"/><line class="grid-line" x1="360" y1="0" x2="360" y2="470"/><line class="grid-line" x1="390" y1="0" x2="390" y2="470"/><line class="grid-line" x1="420" y1="0" x2="420" y2="470"/><line class="grid-line" x1="450" y1="0" x2="450" y2="470"/><line class="grid-line" x1="480" y1="0" x2="480" y2="470"/><line class="grid-line" x1="510" y1="0" x2="510" y2="470"/><line class="grid-line" x1="540" y1="0" x2="540" y2="470"/><line class="grid-line" x1="570" y1="0" x2="570" y2="470"/><line class="grid-line" x1="600" y1="0" x2="600" y2="470"/><line class="grid-line" x1="0" y1="0" x2="600" y2="0"/><line class="grid-line" x1="0" y1="30" x2="600" y2="30"/><line class="grid-line" x1="0" y1="60" x2="600" y2="60"/><line class="grid-line" x1="0" y1="90" x2="600" y2="90"/><line class="grid-line" x1="0" y1="120" x2="600" y2="120"/><line class="grid-line" x1="0" y1="150" x2="600" y2="150"/><line class="grid-line" x1="0" y1="180" x2="600" y2="180"/><line class="grid-line" x1="0" y1="210" x2="600" y2="210"/><line class="grid-line" x1="0" y1="240" x2="600" y2="240"/><line class="grid-line" x1="0" y1="270" x2="600" y2="270"/><line class="grid-line" x1="0" y1="300" x2="600" y2="300"/><line class="grid-line" x1="0" y1="330" x2="600" y2="330"/><line class="grid-line" x1="0" y1="360" x2="600" y2="360"/><line class="grid-line" x1="0" y1="390" x2="600" y2="390"/><line class="grid-line" x1="0" y1="420" x2="600" y2="420"/><line class="grid-line" x1="0" y1="450" x2="600" y2="450"/>
+							<text class="readout-label" x="110" y="118">CPU CYCLE</text>
+							<text class="readout" x="110" y="160" font-size="44" font-weight="600">1 ns</text>
+							<text class="readout-label" x="250" y="118">NEURAL EVENT</text>
+							<text class="readout" x="250" y="160" font-size="44" font-weight="600">1 ms</text>
+							<text class="readout-label" x="400" y="118">CONSCIOUS</text>
+							<text class="readout" x="400" y="160" font-size="44" font-weight="600">1 s</text>
+							<!-- one logarithmic axis: nine decades from 1 ns to 1 s -->
+							<line class="kel-link" x1="110" y1="240" x2="490" y2="240"/>
+							<path class="sp-tick" d="M110,234v12M152.2,234v12M194.4,234v12M236.7,234v12M278.9,234v12M321.1,234v12M363.3,234v12M405.6,234v12M447.8,234v12M490,234v12"/>
+							<!-- the gaps: six decades, then three -->
+							<path class="trace-glow" d="M110,240 Q236.7,168 363.3,240"/>
+							<path class="trace" d="M110,240 Q236.7,168 363.3,240"/>
+							<path class="trace-glow" d="M363.3,240 Q426.7,196 490,240"/>
+							<path class="trace" d="M363.3,240 Q426.7,196 490,240"/>
+							<text class="kel-tag" x="236.7" y="193" text-anchor="middle">× 1,000,000</text>
+							<text class="kel-tag" x="426.7" y="208" text-anchor="middle">× 1,000</text>
+							<circle class="kel-node latest" cx="110" cy="240" r="9"/>
+							<circle class="kel-node anchored" cx="363.3" cy="240" r="7"/>
+							<circle class="kel-node anchored" cx="490" cy="240" r="7"/>
+							<text class="kel-tag" x="123" y="266">1 ns</text>
+							<text class="kel-tag" x="236.7" y="266" text-anchor="middle">1 µs</text>
+							<text class="kel-tag" x="363.3" y="266" text-anchor="middle">1 ms</text>
+							<text class="kel-tag" x="490" y="266" text-anchor="middle">1 s</text>
+							<!-- the fastest event belongs to the chip -->
+							<path class="receipt" d="M110,251 V313 H168"/>
+							<path class="pins" d="M190,290v-8M210,290v-8M230,290v-8M250,290v-8M270,290v-8M290,290v-8M310,290v-8M330,290v-8M350,290v-8M370,290v-8M390,290v-8M410,290v-8 M190,336v8M210,336v8M230,336v8M250,336v8M270,336v8M290,336v8M310,336v8M330,336v8M350,336v8M370,336v8M390,336v8M410,336v8"/>
+							<rect class="die-fill" x="170" y="290" width="260" height="46" rx="6"/>
+							<rect class="die" x="170" y="290" width="260" height="46" rx="6"/>
+							<circle class="pulse" cx="194" cy="313" r="7"/>
+							<text class="kel-tag" x="214" y="307">SILICON · CLOCK CYCLE</text>
+							<text class="core-tag" x="214" y="327">selfdriven.computer</text>
+						</svg>
+					</span>
+					<span class="art-label">SELFDRIVEN / SILICON SPEED</span>
+					<span class="art-foot">One clock cycle, one neural event and one conscious operation on a logarithmic timescale. <span><svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span></span>
+				</a>
+			</div>
+		</section>
+
+		<div class="stats">
+			<div class="stat"><div class="stat-num">1 ns</div><p class="stat-label">Typical CPU clock cycle</p></div>
+			<div class="stat"><div class="stat-num">1 ms</div><p class="stat-label">Typical neural processing event</p></div>
+			<div class="stat"><div class="stat-num">67 trillion</div><p class="stat-label">FP32 operations per second, the theoretical peak of one NVIDIA H100 GPU</p></div>
+			<div class="stat"><div class="stat-num">~20 W</div><p class="stat-label">Power the whole human brain runs on</p></div>
+		</div>
+
+		<section class="statement" id="premise" aria-labelledby="premise-title">
+			<div class="statement-main">
+				<p class="eyebrow">The premise</p>
+				<h2 id="premise-title">There is no universal speed <em>multiplier</em> between a computer and a brain<span>.</span></h2>
+			</div>
+			<div class="statement-side">
+				<p>The comparison depends on whether we are measuring sequential processing, parallel processing, memory access, mathematical computation or higher-order reasoning.</p>
+				<p>The brain remains exceptionally parallel and energy-efficient, operating on approximately 20 watts.</p>
+				<p class="boundary">The million-fold advantage is most defensible for individual processing timescales and certain sequential tasks, rather than intelligence as a whole.</p>
+				<a class="text-link" href="#compare">Compare brain and silicon <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+			</div>
+		</section>
+
+		<section class="scope hub" id="compare" aria-labelledby="compare-title" style="margin-top:0">
+			<div class="section-heading">
+				<div><p class="eyebrow">01 · Compare</p><h2 id="compare-title">Biological versus <em>silicon</em> computation<span>.</span></h2></div>
+				<p class="section-note">At the individual processing-element level, silicon has a speed advantage of approximately one million to ten million times over typical biological neural timescales.</p>
+			</div>
+			<div class="sp-table" role="region" aria-labelledby="compare-title" tabindex="0">
+				<table>
+					<thead>
+						<tr><th scope="col">Characteristic</th><th scope="col">Human brain</th><th scope="col" class="sp-silicon">Silicon computer</th></tr>
+					</thead>
+					<tbody>
+						<tr><th scope="row">Signal propagation</th><td>0.5–120 m/s</td><td class="sp-silicon">Up to ~200 million m/s</td></tr>
+						<tr><th scope="row">Typical processing cycle</th><td>Milliseconds</td><td class="sp-silicon">Nanoseconds</td></tr>
+						<tr><th scope="row">Processing architecture</th><td>Massively parallel</td><td class="sp-silicon">Sequential and massively parallel</td></tr>
+						<tr><th scope="row">Working memory</th><td>Roughly 4 meaningful chunks</td><td class="sp-silicon">Billions of bytes or more</td></tr>
+						<tr><th scope="row">Information replication</th><td>Relatively slow</td><td class="sp-silicon">Near instantaneous at small scales</td></tr>
+						<tr><th scope="row">Energy consumption</th><td>~20 W</td><td class="sp-silicon">Watts to megawatts</td></tr>
+						<tr><th scope="row">Computational accuracy</th><td>Variable</td><td class="sp-silicon">Deterministic for exact operations</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="scope hub" id="timescales" aria-labelledby="timescales-title">
+			<div class="section-heading">
+				<div><p class="eyebrow">02 · Conscious processing</p><h2 id="timescales-title">Three events, nine orders of <em>magnitude</em><span>.</span></h2></div>
+				<p class="section-note">A particularly important distinction is between the brain's total neural activity and the information a human can consciously manipulate.</p>
+			</div>
+			<div class="discipline-grid">
+				<article class="discipline">
+					<div class="discipline-art tile-dark">
+						<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A logarithmic axis from one nanosecond to one second, with a bar filling all nine decades to mark one second">
+							<text class="svg-title" x="0" y="34" fill="#ffffff">1 second</text>
+							<text class="svg-label" x="0" y="60" fill="#ffffff" opacity=".6">HUMAN CONSCIOUS OPERATION</text>
+							<path d="M14,136H346" stroke="#ffffff" stroke-width="2" opacity=".3"/>
+							<path d="M14,128v16M50.9,128v16M87.8,128v16M124.7,128v16M161.6,128v16M198.4,128v16M235.3,128v16M272.2,128v16M309.1,128v16M346,128v16" stroke="#ffffff" stroke-width="1.5" opacity=".45"/>
+							<path d="M14,136H346" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+							<circle cx="346" cy="136" r="13" style="fill:var(--orange)"/>
+							<text class="svg-mono" x="0" y="180" fill="#ffffff" opacity=".75">1,000,000,000 ns</text>
+							<text class="svg-tick" x="14" y="214" fill="#ffffff" text-anchor="middle">1 ns</text>
+							<text class="svg-tick" x="124.7" y="214" fill="#ffffff" text-anchor="middle">1 µs</text>
+							<text class="svg-tick" x="235.3" y="214" fill="#ffffff" text-anchor="middle">1 ms</text>
+							<text class="svg-tick" x="346" y="214" fill="#ffffff" text-anchor="middle">1 s</text>
+						</svg>
+					</div>
+					<h3>Human conscious operation</h3>
+					<p>A human may take one second to consciously perform a simple mathematical or logical operation.</p>
+					<ul class="roles"><li>Conscious</li><li>Sequential</li><li>Roughly 4 chunks</li></ul>
+				</article>
+				<article class="discipline">
+					<div class="discipline-art tile-green">
+						<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same logarithmic axis with a bar filling six of the nine decades to mark one millisecond">
+							<text class="svg-title" x="0" y="34" fill="#ffffff">1 millisecond</text>
+							<text class="svg-label" x="0" y="60" fill="#ffffff" opacity=".6">NEURAL PROCESSING EVENT</text>
+							<path d="M14,136H346" stroke="#ffffff" stroke-width="2" opacity=".3"/>
+							<path d="M14,128v16M50.9,128v16M87.8,128v16M124.7,128v16M161.6,128v16M198.4,128v16M235.3,128v16M272.2,128v16M309.1,128v16M346,128v16" stroke="#ffffff" stroke-width="1.5" opacity=".45"/>
+							<path d="M14,136H235.3" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+							<circle cx="235.3" cy="136" r="13" style="fill:var(--orange)"/>
+							<text class="svg-mono" x="0" y="180" fill="#ffffff" opacity=".75">1,000,000 ns</text>
+							<text class="svg-tick" x="14" y="214" fill="#ffffff" text-anchor="middle">1 ns</text>
+							<text class="svg-tick" x="124.7" y="214" fill="#ffffff" text-anchor="middle">1 µs</text>
+							<text class="svg-tick" x="235.3" y="214" fill="#ffffff" text-anchor="middle">1 ms</text>
+							<text class="svg-tick" x="346" y="214" fill="#ffffff" text-anchor="middle">1 s</text>
+						</svg>
+					</div>
+					<h3>Neural processing event</h3>
+					<p>The brain's typical processing cycle is measured in milliseconds, with signals travelling at 0.5 to 120 metres per second.</p>
+					<ul class="roles"><li>Biological</li><li>Massively parallel</li><li>~20 W</li></ul>
+				</article>
+				<article class="discipline">
+					<div class="discipline-art tile-lilac">
+						<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same logarithmic axis with a single marker at its start to mark one nanosecond">
+							<text class="svg-title" x="0" y="34" fill="#24202a">1 nanosecond</text>
+							<text class="svg-label" x="0" y="60" fill="#24202a" opacity=".7">CPU CLOCK CYCLE</text>
+							<path d="M14,136H346" stroke="#24202a" stroke-width="2" opacity=".35"/>
+							<path d="M14,128v16M50.9,128v16M87.8,128v16M124.7,128v16M161.6,128v16M198.4,128v16M235.3,128v16M272.2,128v16M309.1,128v16M346,128v16" stroke="#24202a" stroke-width="1.5" opacity=".5"/>
+							<circle cx="14" cy="136" r="13" style="fill:var(--orange)"/>
+							<text class="svg-mono" x="0" y="180" fill="#24202a" opacity=".8">1 ns</text>
+							<text class="svg-tick" x="14" y="214" fill="#24202a" text-anchor="middle">1 ns</text>
+							<text class="svg-tick" x="124.7" y="214" fill="#24202a" text-anchor="middle">1 µs</text>
+							<text class="svg-tick" x="235.3" y="214" fill="#24202a" text-anchor="middle">1 ms</text>
+							<text class="svg-tick" x="346" y="214" fill="#24202a" text-anchor="middle">1 s</text>
+						</svg>
+					</div>
+					<h3>CPU clock cycle</h3>
+					<p>Silicon's typical processing cycle is measured in nanoseconds, with signals travelling at up to about 200 million metres per second.</p>
+					<ul class="roles"><li>Silicon</li><li>Deterministic</li><li>Watts to megawatts</li></ul>
+				</article>
+			</div>
+			<p class="sp-caption">Illustrative sequential processing times on a logarithmic timescale. Shorter is faster. These events are not computationally equivalent.</p>
+
+			<div class="scope-group sp-after-tiles">
+				<div class="scope-head">
+					<span class="scope-tag">Throughput</span>
+					<h3>One operation, or 67 trillion.</h3>
+					<p>What each system can deliberately work through in a single second.</p>
+				</div>
+				<ul class="scope-list">
+					<li class="plain"><span class="scope-num">HUMAN</span><h4>1 per second</h4><p>A human may take one second to consciously perform a simple mathematical or logical operation.</p></li>
+					<li class="plain"><span class="scope-num">NVIDIA H100 GPU</span><h4>67,000,000,000,000 per second</h4><p>An NVIDIA H100 GPU can theoretically perform 67 trillion FP32 floating-point operations per second. That is the 67 teraFLOPS rating of the SXM form factor.</p></li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="scope hub" id="compress" aria-labelledby="compress-title">
+			<div class="section-heading">
+				<div><p class="eyebrow">03 · Time compression</p><h2 id="compress-title">A lifetime, <em>compressed</em><span>.</span></h2></div>
+				<p class="section-note">Assuming an equivalent computational task, this is what different speed advantages would mean.</p>
+			</div>
+			<div class="sp-compress">
+				<div class="sp-reference">
+				<div class="sp-table sp-times" role="region" aria-label="Relative time compression table" tabindex="0">
+					<table>
+						<thead>
+							<tr><th scope="col">Human processing time</th><th scope="col">1,000× faster</th><th scope="col">1 million× faster</th><th scope="col">1 billion× faster</th></tr>
+						</thead>
+						<tbody>
+							<tr><th scope="row">1 minute</th><td>60 ms</td><td>60 µs</td><td>60 ns</td></tr>
+							<tr><th scope="row">1 hour</th><td>3.6 s</td><td>3.6 ms</td><td>3.6 µs</td></tr>
+							<tr><th scope="row">1 day</th><td>86.4 s</td><td>86.4 ms</td><td>86.4 µs</td></tr>
+							<tr><th scope="row">1 year</th><td>8.76 hours</td><td>31.5 s</td><td>31.5 ms</td></tr>
+							<tr><th scope="row">80 years</th><td>29.2 days</td><td>42.0 min</td><td>2.52 s</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="formula"><b>silicon time</b> = human time ÷ speed multiplier</p>
+				<p class="sp-reference-note">Each column is one position of the calculator's multiplier: 1,000×, 1 million× and 1 billion×.</p>
+				</div>
+
+				<form class="sp-calc" id="sp-calc" novalidate aria-labelledby="sp-calc-title">
+					<p class="eyebrow" id="sp-calc-title">Computational time compression calculator</p>
+					<div class="sp-field">
+						<label for="sp-time">Human processing time</label>
+						<div class="sp-inputs">
+							<input type="number" id="sp-time" name="time" value="80" min="0" step="any" inputmode="decimal">
+							<select id="sp-unit" name="unit" aria-label="Unit of human processing time">
+								<option value="minutes">minutes</option>
+								<option value="hours">hours</option>
+								<option value="days">days</option>
+								<option value="years" selected>years</option>
+							</select>
+						</div>
+					</div>
+					<div class="sp-field">
+						<label for="sp-mult">Speed multiplier <output id="sp-mult-out" for="sp-mult">1,000,000×</output></label>
+						<input type="range" id="sp-mult" name="multiplier" min="0" max="12" step="1" value="6" aria-valuetext="1,000,000 times faster">
+						<div class="sp-scale" aria-hidden="true"><span>1×</span><span>1M×</span><span>1T×</span></div>
+					</div>
+					<div class="sp-result" aria-live="polite">
+						<p class="sp-result-label">Equivalent silicon processing time</p>
+						<p class="sp-big" id="sp-out">42.05 minutes</p>
+						<p class="sp-why" id="sp-sub">80 years ÷ 1,000,000 = 2,522.88 seconds</p>
+					</div>
+					<div class="sp-track" aria-hidden="true">
+						<div class="sp-legend"><span class="sp-key human">Human time</span><span class="sp-key silicon">Silicon time</span></div>
+						<div class="sp-axis">
+							<span class="sp-span" id="sp-span" style="left:70.01%;width:27.27%"></span>
+							<span class="sp-dot human" id="sp-dot-h" style="left:97.28%"></span>
+							<span class="sp-dot silicon" id="sp-dot-s" style="left:70.01%"></span>
+						</div>
+						<div class="sp-ticks"><span style="left:0%">1 ps</span><span style="left:13.64%">1 ns</span><span style="left:27.27%">1 µs</span><span style="left:40.91%">1 ms</span><span style="left:54.55%">1 s</span><span style="left:70.71%">1 h</span><span style="left:88.63%">1 yr</span></div>
+					</div>
+					<p class="sp-note">This is a theoretical time comparison, not a claim that a computer can reproduce a lifetime of human experience in seconds. A year is counted as 365 days.</p>
+				</form>
+			</div>
+		</section>
+
+		<section class="scope hub" id="compound" aria-labelledby="compound-title">
+			<div class="section-heading">
+				<div><p class="eyebrow">04 · Compounding</p><h2 id="compound-title">The compounding <em>advantage</em> of silicon intelligence<span>.</span></h2></div>
+				<p class="section-note">The advantage extends beyond raw processing speed.</p>
+			</div>
+			<div class="scope-group">
+				<div class="scope-head">
+					<span class="scope-tag">Beyond speed</span>
+					<h3>Six properties that add up.</h3>
+					<p>None of them depends on a faster clock.</p>
+				</div>
+				<ul class="scope-list">
+					<li class="plain"><span class="scope-num">01</span><h4>Continuity</h4><p>Computation can operate 24 hours a day.</p></li>
+					<li class="plain"><span class="scope-num">02</span><h4>Replication</h4><p>Acquired knowledge can be copied without relearning.</p></li>
+					<li class="plain"><span class="scope-num">03</span><h4>Parallelisation</h4><p>Thousands of computational processes can explore different solutions simultaneously.</p></li>
+					<li class="plain"><span class="scope-num">04</span><h4>Persistence</h4><p>Information can be stored and retrieved with exact fidelity.</p></li>
+					<li class="plain"><span class="scope-num">05</span><h4>Scalability</h4><p>Additional computational capacity can be provisioned.</p></li>
+					<li class="plain"><span class="scope-num">06</span><h4>Verification</h4><p>Results can be repeatedly tested at relatively low marginal cost.</p></li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="layers" id="implications" aria-labelledby="implications-title">
+			<div class="layers-head">
+				<div><p class="eyebrow">05 · Implications</p><h2 id="implications-title">Abundant intelligence and <span>VCGs</span>.</h2></div>
+				<p>Within the <a href="/paper/computer-based-reality">Compute-Based Reality (CBR)</a> and <a href="/verified-provenance">Verified Context Graph (VCG)</a> frameworks, this suggests an important distinction.</p>
+			</div>
+			<ol class="layer-list three">
+				<li class="layer">
+					<span class="layer-step">01 · Biological</span>
+					<h3>Limited by context rate</h3>
+					<p>Biological intelligence is constrained by the rate at which it can acquire, process and retain context.</p>
+				</li>
+				<li class="layer">
+					<span class="layer-step">02 · Silicon</span>
+					<h3>Shared, verified context</h3>
+					<p>Silicon intelligence can increasingly operate against shared, machine-readable, verified representations of context.</p>
+				</li>
+				<li class="layer">
+					<span class="layer-step">03 · VCG</span>
+					<h3>Cached reality</h3>
+					<p>VCGs, as cached representations of reality, potentially reduce the need to repeatedly compute or rediscover established knowledge.</p>
+				</li>
+			</ol>
+			<p class="sp-layers-foot">The combination of faster computation and reusable verified context may be considerably more consequential than processor speed alone.</p>
+		</section>
+
+		<section class="scope hub" id="sources" aria-labelledby="sources-title">
+			<div class="section-heading">
+				<div><p class="eyebrow">Sources</p><h2 id="sources-title">Where the facts come from<span>.</span></h2></div>
+				<p class="section-note">Most figures here are order-of-magnitude illustrations. The two specific values are linked.</p>
+			</div>
+			<div class="scope-group">
+				<div class="scope-head">
+					<span class="scope-tag">Cited figures</span>
+					<h3>GPU throughput and brain power.</h3>
+					<p>The 67 trillion operations per second and the 20 watts.</p>
+				</div>
+				<ul class="scope-list link-list">
+					<li><a class="link-row" href="https://www.nvidia.com/en-au/data-center/h100/"><span><span class="scope-num">nvidia.com</span><strong>NVIDIA H100 Tensor Core GPU</strong><small>The H100 datasheet lists 67 teraFLOPS at FP32 for the SXM form factor and 51 for PCIe.</small></span><svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li>
+					<li><a class="link-row" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6092772"><span><span class="scope-num">pmc.ncbi.nlm.nih.gov</span><strong>Evaluating the gray and white matter energy budgets of human brain function</strong><small>Puts the human brain's power requirement at 10 to 20 watts.</small></span><svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></a></li>
+				</ul>
+			</div>
+		</section>
+
+		<section class="custom-banner">
+			<div><p class="eyebrow">selfdriven Foundation · Build</p><h2>Compute once, then reuse at scale.</h2></div>
+			<div class="banner-copy">
+				<p>The fundamental advantage of silicon intelligence is not simply that it can compute faster, but that it can accumulate, replicate, parallelise and reuse the results of computation at scales inaccessible to individual biological intelligence.</p>
+				<div class="banner-actions">
+					<a class="button light" href="/verified-provenance">Verified Provenance <span><svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
+					<a class="button outline" href="/paper/computer-based-reality">Read the paper <span><svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+<footer class="footer">
+	<div class="footer-left">
+		<a href="/"><img src="/assets/img/selfdriven-logo-computer-flamingo-transparent.png" alt="selfdriven.computer" width="170" height="32"></a>
+		<p>selfdriven Foundation — technical reference</p>
+	</div>
+	<div class="footer-cols">
+		<div>
+			<p class="footer-head">Explore</p>
+			<a href="/paper/computer-based-reality">Paper</a>
+			<a href="/principles">Principles</a>
+			<a href="/#layers">Architecture</a>
+			<a href="/open-silicon">Open Silicon</a>
+			<a href="/verified-provenance">Verified Provenance</a>
+			<a href="/silicon-speed">Silicon Speed</a>
+		</div>
+		<div>
+			<p class="footer-head">Ecosystem</p>
+			<a href="https://selfdriven.foundation">Foundation</a>
+			<a href="https://selfdriven.ai">AI</a>
+			<a href="https://selfdriven.network">Network</a>
+		</div>
+	</div>
+	<p class="footer-line">selfdriven.computer — a layered model for trustworthy agent systems</p>
+</footer>
+
+<script>
+(function () {
+	var YEAR = 365 * 86400;
+	var UNITS = { minutes: 60, hours: 3600, days: 86400, years: YEAR };
+	var SCALE = [
+		[YEAR, 'year'], [86400, 'day'], [3600, 'hour'], [60, 'minute'], [1, 'second'],
+		[1e-3, 'millisecond'], [1e-6, 'microsecond'], [1e-9, 'nanosecond'],
+		[1e-12, 'picosecond'], [1e-15, 'femtosecond']
+	];
+	var AXIS_MIN = -12, AXIS_DECADES = 22;
+
+	var form = document.getElementById('sp-calc');
+	if (!form) return;
+	var timeEl = document.getElementById('sp-time');
+	var unitEl = document.getElementById('sp-unit');
+	var multEl = document.getElementById('sp-mult');
+	var multOut = document.getElementById('sp-mult-out');
+	var out = document.getElementById('sp-out');
+	var sub = document.getElementById('sp-sub');
+	var dotH = document.getElementById('sp-dot-h');
+	var dotS = document.getElementById('sp-dot-s');
+	var span = document.getElementById('sp-span');
+
+	function num(v, digits) {
+		return Number(v.toPrecision(digits || 4)).toLocaleString('en-AU', { maximumFractionDigits: digits ? 4 : 2 });
+	}
+	function plural(text, word) {
+		return text + ' ' + (text === '1' ? word : word + 's');
+	}
+	var SUPER = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+	function power(sec) {
+		var parts = sec.toExponential(3).split('e');
+		var exp = String(parseInt(parts[1], 10)).replace(/./g, function (c) { return SUPER[c]; });
+		return Number(parts[0]) + ' × 10' + exp + ' seconds';
+	}
+	function duration(sec) {
+		for (var i = 0; i < SCALE.length; i++) {
+			if (sec * (1 + 1e-12) >= SCALE[i][0]) return plural(num(sec / SCALE[i][0]), SCALE[i][1]);
+		}
+		return power(sec);
+	}
+	function seconds(sec) {
+		return sec >= 0.01 ? plural(num(sec, 6), 'second') : power(sec);
+	}
+	function place(sec) {
+		var p = (Math.log(sec) / Math.LN10 - AXIS_MIN) / AXIS_DECADES;
+		return Math.max(0, Math.min(1, p)) * 100;
+	}
+
+	function update() {
+		var value = parseFloat(timeEl.value);
+		var exponent = parseInt(multEl.value, 10);
+		var multiplier = Math.pow(10, exponent);
+		var label = multiplier.toLocaleString('en-AU');
+		multOut.textContent = label + '×';
+		multEl.setAttribute('aria-valuetext', label + ' times faster');
+
+		if (!(value > 0) || !isFinite(value)) {
+			out.textContent = '—';
+			sub.textContent = 'Enter a human processing time above zero.';
+			dotH.hidden = dotS.hidden = span.hidden = true;
+			return;
+		}
+		var unit = unitEl.value;
+		var human = value * UNITS[unit];
+		var silicon = human / multiplier;
+		var shown = num(value, 6);
+		out.textContent = duration(silicon);
+		sub.textContent = shown + ' ' + (shown === '1' ? unit.slice(0, -1) : unit) + ' ÷ ' + label + ' = ' + seconds(silicon);
+
+		var h = place(human), s = place(silicon);
+		dotH.hidden = dotS.hidden = span.hidden = false;
+		dotH.style.left = h + '%';
+		dotS.style.left = s + '%';
+		span.style.left = Math.min(h, s) + '%';
+		span.style.width = Math.abs(h - s) + '%';
+	}
+
+	form.addEventListener('submit', function (e) { e.preventDefault(); });
+	timeEl.addEventListener('input', update);
+	unitEl.addEventListener('change', update);
+	multEl.addEventListener('input', update);
+	update();
+})();
+</script>
+</body>
+</html>
