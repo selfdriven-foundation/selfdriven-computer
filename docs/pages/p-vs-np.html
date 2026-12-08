@@ -114,14 +114,14 @@ p{margin:0 0 24px}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
 .hero-copy,.hero-media{min-width:0}
 .hero-copy>.text-link{display:block;margin-top:18px;font-size:14px}
-.hero-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:470px;background:var(--panel);color:#fff;border-radius:12px;overflow:hidden;text-decoration:none;isolation:isolate}
-.hero-art:hover{color:#fff;background:var(--panel-hover)}
-.hero-art .ward{position:absolute;inset:0;z-index:0;display:block}
-.hero-art .ward svg{width:100%;height:100%;display:block}
-.hero-art::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(18,16,20,.55) 0%,rgba(18,16,20,0) 28%,rgba(18,16,20,0) 62%,rgba(18,16,20,.78) 100%);pointer-events:none}
+.hero-art{position:relative;display:flex;flex-direction:column;min-height:470px;background-color:var(--panel);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:30px 30px;color:#fff;border-radius:12px;overflow:hidden;text-decoration:none}
+.hero-art:hover{color:#fff;background-color:var(--panel-hover)}
+.hero-art .ward{position:relative;display:block;order:1;flex:1 1 230px;min-height:230px;margin-top:14px}
+.hero-art .art-foot{order:2}
+.hero-art .ward svg{position:absolute;top:0;left:28px;width:calc(100% - 56px);height:100%;display:block}
 .art-label,.art-foot{position:relative;z-index:3}
 .art-label{font-size:12px;letter-spacing:.15em;padding:25px 28px 0}
-.art-foot{padding:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
+.art-foot{padding:16px 28px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
 .trace{fill:none;stroke:var(--orange);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .trace-glow{fill:none;stroke:var(--orange);stroke-width:10;opacity:.18;stroke-linejoin:round}
 .grid-line{stroke:#ffffff;opacity:.06}
@@ -146,9 +146,7 @@ p{margin:0 0 24px}
 	<div class="hero-media">
 		<a class="hero-art" href="#try">
 			<span class="ward" aria-hidden="true">
-				<svg viewBox="0 0 600 470" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">
-					<rect width="600" height="470" style="fill:var(--panel)"/>
-					<line class="grid-line" x1="0" y1="0" x2="0" y2="470"/><line class="grid-line" x1="30" y1="0" x2="30" y2="470"/><line class="grid-line" x1="60" y1="0" x2="60" y2="470"/><line class="grid-line" x1="90" y1="0" x2="90" y2="470"/><line class="grid-line" x1="120" y1="0" x2="120" y2="470"/><line class="grid-line" x1="150" y1="0" x2="150" y2="470"/><line class="grid-line" x1="180" y1="0" x2="180" y2="470"/><line class="grid-line" x1="210" y1="0" x2="210" y2="470"/><line class="grid-line" x1="240" y1="0" x2="240" y2="470"/><line class="grid-line" x1="270" y1="0" x2="270" y2="470"/><line class="grid-line" x1="300" y1="0" x2="300" y2="470"/><line class="grid-line" x1="330" y1="0" x2="330" y2="470"/><line class="grid-line" x1="360" y1="0" x2="360" y2="470"/><line class="grid-line" x1="390" y1="0" x2="390" y2="470"/><line class="grid-line" x1="420" y1="0" x2="420" y2="470"/><line class="grid-line" x1="450" y1="0" x2="450" y2="470"/><line class="grid-line" x1="480" y1="0" x2="480" y2="470"/><line class="grid-line" x1="510" y1="0" x2="510" y2="470"/><line class="grid-line" x1="540" y1="0" x2="540" y2="470"/><line class="grid-line" x1="570" y1="0" x2="570" y2="470"/><line class="grid-line" x1="600" y1="0" x2="600" y2="470"/><line class="grid-line" x1="0" y1="0" x2="600" y2="0"/><line class="grid-line" x1="0" y1="30" x2="600" y2="30"/><line class="grid-line" x1="0" y1="60" x2="600" y2="60"/><line class="grid-line" x1="0" y1="90" x2="600" y2="90"/><line class="grid-line" x1="0" y1="120" x2="600" y2="120"/><line class="grid-line" x1="0" y1="150" x2="600" y2="150"/><line class="grid-line" x1="0" y1="180" x2="600" y2="180"/><line class="grid-line" x1="0" y1="210" x2="600" y2="210"/><line class="grid-line" x1="0" y1="240" x2="600" y2="240"/><line class="grid-line" x1="0" y1="270" x2="600" y2="270"/><line class="grid-line" x1="0" y1="300" x2="600" y2="300"/><line class="grid-line" x1="0" y1="330" x2="600" y2="330"/><line class="grid-line" x1="0" y1="360" x2="600" y2="360"/><line class="grid-line" x1="0" y1="390" x2="600" y2="390"/><line class="grid-line" x1="0" y1="420" x2="600" y2="420"/><line class="grid-line" x1="0" y1="450" x2="600" y2="450"/>
+				<svg viewBox="104 98 404 296" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false">
 					<text class="readout-label" x="110" y="118">CHECK</text>
 					<text class="readout" x="110" y="160" font-size="44" font-weight="600">fast</text>
 					<text class="readout-label" x="260" y="118">SOLVE</text>
