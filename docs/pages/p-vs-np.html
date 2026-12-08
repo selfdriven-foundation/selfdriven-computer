@@ -506,6 +506,13 @@ p{margin:0 0 24px}
 .scope-list p{font-size:14px;color:var(--muted);margin:0}
 .scope-list p a{text-decoration-color:var(--orange)}
 .scope-list.single{grid-template-columns:1fr}
+.scope-list li.podcast{display:flex;flex-direction:column;background:var(--surface)}
+.podcast h4{margin-bottom:16px}
+.podcast audio{width:100%;height:40px;display:block;margin-top:auto}
+.scope-list p.domain-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.podcast a.chip{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--orange);border:1px solid var(--line);border-radius:4px;padding:2px 8px;text-decoration:none;transition:border-color .2s}
+.podcast a.chip:hover{border-color:var(--orange)}
+.podcast .text-link{font-size:15px;text-decoration:underline;text-decoration-color:var(--orange);display:inline-flex;align-items:center;gap:6px}
 .link-list li{padding:0;transition:border-color .2s,background .2s}
 .link-list li:hover{border-color:var(--orange);background:var(--surface)}
 .link-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px;height:100%;text-decoration:none}
@@ -556,6 +563,24 @@ p{margin:0 0 24px}
 		<ul class="scope-list">
 			<li class="plain"><span class="scope-num">Late 2026</span><h4>Claims next door</h4><p>AI labs have published claimed results on two neighbouring questions: a refutation of the Exponential Time Hypothesis and a proof of Valiant's VP ≠ VNP conjecture. Reporting on 1 December said neither had been independently checked. Neither would settle P versus NP. <a href="https://www.datacamp.com/blog/p-vs-np-ai-rumor">Source: DataCamp</a></p></li>
 			<li class="plain"><span class="scope-num">Verifiable proof</span><h4>The asymmetry we build on</h4><p>A signature takes milliseconds to check and is believed infeasible to forge. Identifiers, key event logs and credentials all lean on that gap between verifying and finding.</p></li>
+		</ul>
+	</div>
+	<div class="scope-group" id="listen">
+		<div class="scope-head">
+			<span class="scope-tag">Audio · 1 episode</span>
+			<h3>Listen to the stakes.</h3>
+			<p>An episode on why digital security rests on mathematics nobody has proved.</p>
+		</div>
+		<ul class="scope-list single">
+			<li class="podcast">
+				<span class="scope-num">Podcast · 22:49</span>
+				<h4>Why digital security rests on unproven math</h4>
+				<audio controls preload="metadata" aria-label="Podcast: Why digital security rests on unproven math">
+					<source src="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/Why_Digital_Security_Rests_on_Unproven_Math.m4a" type="audio/mp4">
+					<a href="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/Why_Digital_Security_Rests_on_Unproven_Math.m4a">Download podcast (m4a)</a>
+				</audio>
+				<p class="domain-tags"><a class="chip" href="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/Why_Digital_Security_Rests_on_Unproven_Math.m4a" aria-label="Download podcast, m4a, 16.7 MB">m4a · 16.7 MB</a></p>
+			</li>
 		</ul>
 	</div>
 </section>
