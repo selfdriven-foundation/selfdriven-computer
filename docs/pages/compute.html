@@ -33,6 +33,18 @@ permalink: /resources/compute
 		.cw-gloss-note{font-size:14px;color:var(--muted);margin:14px 0 0}
 		.scope-list p q{font-style:italic;quotes:none}
 
+		/* Podcast: listen panel at the top of the page */
+		.cw-listen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:inset 3px 0 0 var(--orange);padding:24px 28px;margin:0 0 72px}
+		.cw-listen-head{min-width:0}
+		.cw-listen .eyebrow{color:var(--orange);margin:0 0 8px}
+		.cw-listen h2{font-size:clamp(1.35rem,2vw,1.75rem);letter-spacing:-.03em;margin:0 0 8px}
+		.cw-listen-sub{font-size:15px;color:var(--muted);margin:0;max-width:34em}
+		.cw-listen-play{min-width:0;display:grid;gap:12px}
+		.cw-listen audio{width:100%;height:44px;display:block}
+		.cw-listen-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+		.cw-listen-meta a.chip{text-decoration:none;transition:border-color .2s}
+		.cw-listen-meta a.chip:hover{border-color:var(--orange)}
+
 		/* Hero: the word's path */
 		.cw-stem{fill:none;stroke:#ffffff;stroke-width:2;opacity:.35}
 
@@ -62,9 +74,11 @@ permalink: /resources/compute
 
 		@media(max-width:900px){
 			.cw-entry{grid-template-columns:1fr;align-items:start}
+			.cw-listen{grid-template-columns:1fr}
 		}
 		@media(max-width:760px){
 			.cw-entry{padding:24px 22px}
+			.cw-listen{padding:20px;margin-bottom:48px}
 			.cw-table table{font-size:14px}
 			.cw-table th,.cw-table td{padding:12px 12px}
 			.cw-table tbody th,.cw-table td.cw-pos{white-space:normal}
@@ -147,6 +161,26 @@ permalink: /resources/compute
 			<div class="stat"><div class="stat-num">1936</div><p class="stat-label">Turing defines computable numbers by what a rule-following machine can write out</p></div>
 			<div class="stat"><div class="stat-num">3.4 months</div><p class="stat-label">Doubling time of the compute used in the largest AI training runs, 2012 to 2018</p></div>
 		</div>
+
+		<section class="cw-listen" id="listen" aria-labelledby="listen-title">
+			<div class="cw-listen-head">
+				<p class="eyebrow">Podcast · Listen</p>
+				<h2 id="listen-title">Why Compute Originally Meant Pruning Together</h2>
+				<p class="cw-listen-sub">An audio companion to this page: where the word compute comes from, and what it has come to mean.</p>
+			</div>
+			<div class="cw-listen-play">
+				<audio controls preload="metadata" aria-label="Podcast: Why Compute Originally Meant Pruning Together, 20 minutes 34 seconds">
+					<source src="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/Why_Compute_Originally_Meant_Pruning_Together.m4a" type="audio/mp4">
+					<a href="https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/Why_Compute_Originally_Meant_Pruning_Together.m4a">Download the episode (m4a)</a>
+				</audio>
+				<p class="cw-listen-meta">
+					<span class="chip">m4a · 15.1 MB</span>
+					<span class="chip">20:34</span>
+					<span class="chip">audio/mp4</span>
+					<a class="chip" href="https://github.com/selfdriven-foundation/selfdriven-computer/blob/main/resources/podcasts/Why_Compute_Originally_Meant_Pruning_Together.m4a" aria-label="Open the episode file on GitHub">GitHub</a>
+				</p>
+			</div>
+		</section>
 
 		<section class="statement" id="premise" aria-labelledby="premise-title">
 			<div class="statement-main">
@@ -462,6 +496,27 @@ permalink: /resources/compute
 	"description": "To work out a result by following a rule. As a noun, the processing, memory and storage resources that do that work. From Latin computare, com- (together) and putare (to prune, to reckon).",
 	"url": "https://selfdriven.computer/resources/compute",
 	"inLanguage": "en-AU"
+}
+</script>
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "PodcastEpisode",
+	"name": "Why Compute Originally Meant Pruning Together",
+	"description": "An audio companion to the Compute page on selfdriven.computer: where the word compute comes from, from Latin com- and putare, and what it has come to mean.",
+	"url": "https://selfdriven.computer/resources/compute#listen",
+	"inLanguage": "en-AU",
+	"timeRequired": "PT20M34S",
+	"partOfSeries": { "@type": "PodcastSeries", "name": "selfdriven.computer podcasts", "url": "https://selfdriven.computer/#podcasts" },
+	"publisher": { "@type": "Organization", "name": "selfdriven Foundation", "url": "https://selfdriven.foundation" },
+	"associatedMedia": {
+		"@type": "AudioObject",
+		"name": "Why Compute Originally Meant Pruning Together",
+		"contentUrl": "https://raw.githubusercontent.com/selfdriven-foundation/selfdriven-computer/main/resources/podcasts/Why_Compute_Originally_Meant_Pruning_Together.m4a",
+		"encodingFormat": "audio/mp4",
+		"duration": "PT20M34S",
+		"contentSize": "15050308 bytes"
+	}
 }
 </script>
 </body>
